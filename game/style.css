@@ -1,0 +1,106 @@
+/* Cinder Circuit — HUD and menu styling. Dark harbour chrome, ember accents. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #0a0f18; }
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  color: #f2ede2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+#stage { position: relative; width: 960px; height: 720px; }
+#game-canvas { display: block; width: 960px; height: 720px; background: #0a2a4d; }
+
+/* ---- HUD ---- */
+#hud { position: absolute; inset: 0; pointer-events: none; display: none; }
+#hud-lap {
+  position: absolute; top: 12px; left: 50%; transform: translateX(-50%);
+  font-size: 30px; font-weight: 800; letter-spacing: 2px;
+  background: rgba(8, 12, 22, 0.78); padding: 6px 22px; border-radius: 10px;
+  border: 2px solid #ff7a1a; color: #fff;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.6);
+}
+#hud-pos {
+  position: absolute; top: 12px; left: 14px;
+  font-size: 28px; font-weight: 800;
+  background: rgba(8, 12, 22, 0.78); padding: 6px 16px; border-radius: 10px;
+  border: 2px solid #19c2b8; color: #fff;
+}
+#hud-speed-wrap {
+  position: absolute; top: 12px; right: 14px; text-align: right;
+  background: rgba(8, 12, 22, 0.78); padding: 6px 14px; border-radius: 10px;
+  border: 2px solid #f5b81d;
+}
+#hud-speed { font-size: 28px; font-weight: 800; color: #fff; line-height: 1.1; }
+#hud-speedbar-track { width: 150px; height: 8px; background: #2a2f3a; border-radius: 4px; margin-top: 4px; }
+#hud-speedbar { height: 8px; width: 0%; background: #ff7a1a; border-radius: 4px; }
+#hud-times {
+  position: absolute; top: 96px; right: 14px; text-align: right;
+  background: rgba(8, 12, 22, 0.65); padding: 8px 12px; border-radius: 8px;
+  font-size: 15px; font-weight: 600; line-height: 1.5; color: #e8e4da;
+}
+#hud-boost {
+  position: absolute; top: 150px; left: 50%; transform: translateX(-50%);
+  font-size: 26px; font-weight: 800; color: #ffd23d;
+  text-shadow: 0 0 14px #ff7a1a, 0 2px 4px rgba(0,0,0,0.7);
+  visibility: hidden;
+}
+#hud-offtrack {
+  position: absolute; top: 190px; left: 50%; transform: translateX(-50%);
+  font-size: 20px; font-weight: 800; color: #ff5a3c;
+  background: rgba(8, 12, 22, 0.75); padding: 4px 14px; border-radius: 8px;
+  visibility: hidden;
+}
+#minimap {
+  position: absolute; left: 14px; bottom: 14px;
+  border: 2px solid rgba(255,255,255,0.5); border-radius: 8px;
+}
+#hud-pause {
+  position: absolute; bottom: 14px; right: 14px; pointer-events: auto;
+  width: 44px; height: 44px; font-size: 18px; font-weight: 800;
+  background: rgba(8, 12, 22, 0.78); color: #fff;
+  border: 2px solid #8b93a5; border-radius: 8px; cursor: pointer;
+}
+
+/* ---- Screens ---- */
+#title-screen, #pause-screen, #results-screen {
+  position: absolute; inset: 0;
+  display: none;
+  flex-direction: column; align-items: center; justify-content: center;
+  background: rgba(6, 10, 20, 0.62); text-align: center; padding: 20px;
+}
+#title-screen { display: flex; }
+#title-screen h1 {
+  font-size: 64px; margin: 0; letter-spacing: 4px; color: #ffb347;
+  text-shadow: 0 0 26px rgba(255, 122, 26, 0.8), 0 4px 0 rgba(0,0,0,0.5);
+}
+.tagline { font-size: 19px; color: #e8e4da; margin: 10px 0 26px; }
+#pause-screen h2, #results-screen h2 {
+  font-size: 44px; margin: 0 0 14px; color: #ffb347;
+  text-shadow: 0 0 18px rgba(255, 122, 26, 0.7);
+}
+.buttons { display: flex; gap: 14px; margin: 10px 0; }
+button {
+  font-family: inherit; font-size: 19px; font-weight: 800; letter-spacing: 1px;
+  color: #14100a; background: #ff7a1a; border: none; border-radius: 10px;
+  padding: 13px 26px; cursor: pointer;
+}
+button:hover { background: #ffa14d; }
+#btn-howto, #btn-quit { background: #e8e4da; }
+#btn-howto:hover, #btn-quit:hover { background: #fff; }
+#howto {
+  display: none; max-width: 640px; background: rgba(8, 12, 22, 0.85);
+  border: 1px solid #ff7a1a; border-radius: 10px; padding: 6px 20px;
+  font-size: 16px; line-height: 1.55; text-align: left; margin-top: 8px;
+}
+.foot { font-size: 14px; color: #b9b3a6; margin-top: 26px; }
+#res-table {
+  border-collapse: collapse; margin: 8px 0 18px; font-size: 18px;
+  background: rgba(8, 12, 22, 0.85); border-radius: 10px; overflow: hidden;
+}
+#res-table th, #res-table td { padding: 8px 18px; text-align: left; }
+#res-table th { background: #ff7a1a; color: #14100a; }
+#res-table td { border-top: 1px solid rgba(255,255,255,0.14); }
+.dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 8px; }
+#btn-mute { margin-top: 8px; background: #2a2f3a; color: #e8e4da; font-size: 15px; padding: 9px 18px; }

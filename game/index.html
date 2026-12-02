@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cinder Circuit — Sunset Harbour Grand Prix</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="game-canvas" width="960" height="720"></canvas>
+
+  <div id="hud">
+    <div id="hud-lap">LAP 1/3</div>
+    <div id="hud-pos">P4/4</div>
+    <div id="hud-speed-wrap">
+      <div id="hud-speed">0 km/h</div>
+      <div id="hud-speedbar-track"><div id="hud-speedbar"></div></div>
+    </div>
+    <div id="hud-times">
+      <div id="hud-time">0:00.000</div>
+      <div id="hud-best">BEST --:--.---</div>
+      <div id="hud-last">LAST --:--.---</div>
+    </div>
+    <div id="hud-boost">BOOST!</div>
+    <div id="hud-offtrack">OFF TRACK — SLOW!</div>
+    <canvas id="minimap" width="180" height="126"></canvas>
+    <button id="hud-pause" type="button">II</button>
+  </div>
+
+  <div id="title-screen">
+    <h1>CINDER CIRCUIT</h1>
+    <p class="tagline">Sunset Harbour Grand Prix — 3 laps, 4 cars, one chequered flag.</p>
+    <div class="buttons">
+      <button id="btn-start" type="button">START RACE</button>
+      <button id="btn-howto" type="button">HOW TO PLAY</button>
+    </div>
+    <div id="howto">
+      <p><b>Drive:</b> Arrow keys or WASD &nbsp;·&nbsp; <b>Handbrake:</b> Space &nbsp;·&nbsp; <b>Pause:</b> P &nbsp;·&nbsp; <b>Restart:</b> R &nbsp;·&nbsp; <b>Mute:</b> M</p>
+      <p>Stay on the asphalt — gravel and the harbour edge slow you down. Orange chevrons on the main straight are boost pads. Pass all four quarter gates, then cross the chequered line to count a lap. Beat Marina, Dock and Vesper over 3 laps.</p>
+    </div>
+    <p class="foot">An original game. No network, no accounts — just you and the harbour.</p>
+  </div>
+
+  <div id="pause-screen">
+    <h2>PAUSED</h2>
+    <div class="buttons">
+      <button id="btn-resume" type="button">RESUME (P)</button>
+      <button id="btn-restart" type="button">RESTART (R)</button>
+      <button id="btn-quit" type="button">QUIT TO TITLE</button>
+    </div>
+  </div>
+
+  <div id="results-screen">
+    <h2 id="res-title">RACE FINISHED</h2>
+    <p><span id="res-total">Total --:--.---</span> &nbsp;·&nbsp; <span id="res-best">Best lap --:--.---</span></p>
+    <table id="res-table"></table>
+    <div class="buttons">
+      <button id="btn-again" type="button">RACE AGAIN (R)</button>
+    </div>
+    <button id="btn-mute" type="button">SOUND: ON (M)</button>
+  </div>
+</div>
+<script src="src/config.js"></script>
+<script src="src/random.js"></script>
+<script src="src/track.js"></script>
+<script src="src/car.js"></script>
+<script src="src/ai.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/input.js"></script>
+<script src="src/render.js"></script>
+<script src="src/game.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
